@@ -34,12 +34,14 @@ public class UserScheduler {
     @Autowired
     private KafkaTemplate<String, SentimentData> kafkaTemplate;
 
-    @Scheduled(cron = "0 0 9 * * SUN")
+    @Scheduled(cron = "0 0 9 * * SUN")                     // every sunday at 9AM
     public void fetchUserAndSendSaMail(){
         List<User> users = userRepository.getUserForSA();
         for (User user: users){
             List<JournalEntry> journalEntries = user.getJournalEntries();
-            List<Sentiment> sentiments = journalEntries.stream().filter(x -> x.getDate().isAfter(LocalDateTime.now().minus(7, ChronoUnit.DAYS))).map(x -> x.getSentiment()).collect(Collectors.toList());
+            List<Sentiment> sentiments = journalEntries.stream().filter(x -> x.getDate().isAfter(LocalDateTime.now().minus(7, ChronoUnit.DAYS)))
+                    .map(x -> x.getSentiment())  // get the sentiment data of last 7 days entry
+                    .collect(Collectors.toList());
             Map<Sentiment, Integer> sentimentCounts = new HashMap<>();
             for (Sentiment sentiment: sentiments){
                 if (sentiment != null)
@@ -59,7 +61,7 @@ public class UserScheduler {
             }
         }
     }
-    @Scheduled(cron = "0 0/10 * ? * *")
+    @Scheduled(cron = "0 0/10 * ? * *")   // reads data after every 10 minutes
     public void clearAppCache(){
         appCache.init();
     }

@@ -1,4 +1,5 @@
 package net.engineeringdigest.journalApp.service;
+//controller-->service-->repository
 
 import lombok.extern.slf4j.Slf4j;
 import net.engineeringdigest.journalApp.entity.JournalEntry;

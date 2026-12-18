@@ -1,6 +1,6 @@
 package net.engineeringdigest.journalApp.entity;
 
-
+//controller-->service-->repository
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.NonNull;

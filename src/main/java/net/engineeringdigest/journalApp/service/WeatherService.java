@@ -21,7 +21,6 @@ public class WeatherService {
     @Autowired
     private RedisService redisService;
 
-
     @Autowired
     private RestTemplate restTemplate;
 
@@ -33,6 +32,7 @@ public class WeatherService {
         if (weatherResposnse!=null){
             return weatherResposnse;
         }else {
+//                                     2nd appCache hashmap hai jisme updated key and value hai
             String finalAPI = appCache.appCache.get(AppCache.keys.WEATHER_API.toString()).replace(Placeholders.CITY, city).replace(Placeholders.API_KEY, apiKey);
             ResponseEntity<WeatherResposnse> response = restTemplate.exchange(finalAPI, HttpMethod.GET, null, WeatherResposnse.class);
             WeatherResposnse body = response.getBody();

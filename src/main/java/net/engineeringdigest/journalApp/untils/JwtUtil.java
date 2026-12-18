@@ -29,10 +29,6 @@ public class JwtUtil {
         return extractAllClaims(token).getExpiration();
     }
 
-//    public String extractClaim(String token, String claim){
-//        return extractAllClaims(token).
-//    }
-
     public Claims extractAllClaims(String token){
         return Jwts.parser()
                 .verifyWith(getSigningKey())
@@ -53,11 +49,11 @@ public class JwtUtil {
     private String createToken(Map<String, Object> claims, String subject){
         return Jwts.builder()
                 .claims(claims)
-                .subject(subject)
+                .subject(subject)        //  in this case subject is username
                 .header().empty().add("typ", "JWT")
                 .and()
                 .issuedAt(new Date(System.currentTimeMillis()))
-                .expiration(new Date(System.currentTimeMillis() + 1000*60*5))
+                .expiration(new Date(System.currentTimeMillis() + 1000*60*60))
                 .signWith(getSigningKey())
                 .compact();
     }
